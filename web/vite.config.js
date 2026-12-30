@@ -2,8 +2,12 @@ import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 
 export default defineConfig({
-  base: '/',
+  // VITE_BASE=/blog/ 时用于 GitHub Pages 项目站点（https://zwb9792.github.io/blog/）
+  base: process.env.VITE_BASE || '/',
   plugins: [vue()],
+  build: {
+    outDir: process.env.VITE_OUT || 'dist'
+  },
   server: {
     port: 5173,
     proxy: {

@@ -1,15 +1,16 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
+import { asset } from '../asset.js';
 
 const router = useRouter();
 
 /* ---------- 样式注入（仅挂载期间生效，模式同 Portal.vue） ---------- */
 const cssLinks = [
-  '/resume/lib/bootstrap/css/bootstrap.css',
-  '/resume/css/jquery.fullPage.css',
-  '/resume/css/animate.css',
-  '/resume/css/index.css'
+  asset('/resume/lib/bootstrap/css/bootstrap.css'),
+  asset('/resume/css/jquery.fullPage.css'),
+  asset('/resume/css/animate.css'),
+  asset('/resume/css/index.css')
 ];
 
 /* ---------- 顶部导航 / 右侧圆点导航 ---------- */
@@ -165,31 +166,31 @@ function onKey(e) {
 const rotItems = [
   {
     menu: 'Flappy Bird',
-    img: '/resume/images/1.jpg',
+    img: asset('/resume/images/1.jpg'),
     heading: 'Flappy Bird',
     desc: '通过面向对象封装方法，利用canvas绘制。<br>手机可以玩。<br><a href="http://chenjichuan.cn/bird.html" target="_blank" rel="noopener noreferrer" class="more">play</a>'
   },
   {
     menu: 'cart',
-    img: '/resume/images/2.jpg',
+    img: asset('/resume/images/2.jpg'),
     heading: 'Add to cart',
     desc: '电商的添加到购物车模型，符合大部分电商场景'
   },
   {
     menu: 'Fall',
-    img: '/resume/images/3.jpg',
+    img: asset('/resume/images/3.jpg'),
     heading: 'Fall',
     desc: '瀑布流布局，同时具备响应式，延迟加载等提高用户体验场景。'
   },
   {
     menu: 'view',
-    img: '/resume/images/4.jpg',
+    img: asset('/resume/images/4.jpg'),
     heading: 'view',
     desc: '有趣儿的小东西，添加大图后可以实现全景浏览'
   },
   {
     menu: 'Full page',
-    img: '/resume/images/5.jpg',
+    img: asset('/resume/images/5.jpg'),
     heading: 'Full page',
     desc: '主流的商家活动推广页面应用场景，全屏浏览同时，分页分屏展示。'
   }
@@ -329,16 +330,16 @@ onUnmounted(() => {
             </div>
 
             <div class="corner1 corner" :style="{ display: s1Shown ? '' : 'none' }">
-              <img :src="'/resume/images/page_home/1.png'" alt="" />
+              <img loading="lazy" decoding="async" :src="asset('/resume/images/page_home/1.png')" alt="" />
             </div>
             <div class="corner2 corner" :style="{ display: s1Shown ? '' : 'none' }">
-              <img :src="'/resume/images/page_home/2.png'" alt="" />
+              <img loading="lazy" decoding="async" :src="asset('/resume/images/page_home/2.png')" alt="" />
             </div>
             <div class="corner3 corner" :style="{ display: s1Shown ? '' : 'none' }">
-              <img :src="'/resume/images/page_home/3.png'" alt="" />
+              <img loading="lazy" decoding="async" :src="asset('/resume/images/page_home/3.png')" alt="" />
             </div>
             <div class="corner4 corner" :style="{ display: s1Shown ? '' : 'none' }">
-              <img :src="'/resume/images/page_home/4.png'" alt="" />
+              <img loading="lazy" decoding="async" :src="asset('/resume/images/page_home/4.png')" alt="" />
             </div>
           </div>
         </div>
@@ -350,7 +351,7 @@ onUnmounted(() => {
               <h class="hidden-xs hidden-sm page2-title">基本资料</h>
               <div class="row">
                 <div class="icon-infomation col-xs-6 col-sm-6 col-md-3" :class="{ zoomOutUp: s2Zoom }">
-                  <img :src="'/resume/images/page-2/glass.png'" alt="" />
+                  <img loading="lazy" decoding="async" :src="asset('/resume/images/page-2/glass.png')" alt="" />
                   <h4>基本信息</h4>
                   <p>
                     姓名: 张文斌 男
@@ -359,12 +360,12 @@ onUnmounted(() => {
                   </p>
                 </div>
                 <div class="icon-infomation col-xs-6 col-sm-6 col-md-3" :class="{ zoomOutUp: s2Zoom }">
-                  <img :src="'/resume/images/page-2/hat.png'" alt="" />
+                  <img loading="lazy" decoding="async" :src="asset('/resume/images/page-2/hat.png')" alt="" />
                   <h4>毕业院校</h4>
                   <p>广东省韶关南方高级技术学院</p>
                 </div>
                 <div class="icon-infomation col-xs-6 col-sm-6 col-md-3" :class="{ zoomOutUp: s2Zoom }">
-                  <img :src="'/resume/images/page-2/book.png'" alt="" />
+                  <img loading="lazy" decoding="async" :src="asset('/resume/images/page-2/book.png')" alt="" />
                   <h4>学历和专业</h4>
                   <p>
                     电气自动化 大专
@@ -373,7 +374,7 @@ onUnmounted(() => {
                   </p>
                 </div>
                 <div class="icon-infomation col-xs-6 col-sm-6 col-md-3" :class="{ zoomOutUp: s2Zoom }">
-                  <img :src="'/resume/images/page-2/tel.png'" alt="" />
+                  <img loading="lazy" decoding="async" :src="asset('/resume/images/page-2/tel.png')" alt="" />
                   <h4>联系方式</h4>
                   <p>
                     邮箱 www.471559037@163.com
@@ -391,20 +392,20 @@ onUnmounted(() => {
           <div class="fp-tableCell">
             <div class="container" :style="{ display: s3Shown ? 'block' : 'none' }">
               <div class="img-3 hidden-xs">
-                <img :src="'/resume/images/page-3/5(2).png'" alt="" />
+                <img loading="lazy" decoding="async" :src="asset('/resume/images/page-3/5(2).png')" alt="" />
               </div>
               <div class="bg-img hidden-xs hidden-sm">
-                <img :src="'/resume/images/page-3/1(4).png'" alt="" />
+                <img loading="lazy" decoding="async" :src="asset('/resume/images/page-3/1(4).png')" alt="" />
               </div>
               <div class="sm-img fly hidden-xs hidden-sm">
-                <img :src="'/resume/images/page-3/2(3).png'" alt="" />
+                <img loading="lazy" decoding="async" :src="asset('/resume/images/page-3/2(3).png')" alt="" />
               </div>
 
               <div class="skill-introduce">
                 <div class="media">
                   <div class="media-left media-top">
                     <a href="#">
-                      <img class="media-object" :src="'/resume/images/page-3/tv8.png'" alt="" />
+                      <img loading="lazy" decoding="async" class="media-object" :src="asset('/resume/images/page-3/tv8.png')" alt="" />
                     </a>
                   </div>
                   <div class="media-body">
@@ -423,7 +424,7 @@ onUnmounted(() => {
                 <div class="media">
                   <div class="media-left media-top">
                     <a href="#">
-                      <img class="media-object" :src="'/resume/images/page-3/apple6.png'" alt="" />
+                      <img loading="lazy" decoding="async" class="media-object" :src="asset('/resume/images/page-3/apple6.png')" alt="" />
                     </a>
                   </div>
                   <div class="media-body">
@@ -439,7 +440,7 @@ onUnmounted(() => {
                 <div class="media">
                   <div class="media-left media-top">
                     <a href="#">
-                      <img class="media-object" :src="'/resume/images/page-3/baterry10.png'" alt="" />
+                      <img loading="lazy" decoding="async" class="media-object" :src="asset('/resume/images/page-3/baterry10.png')" alt="" />
                     </a>
                   </div>
                   <div class="media-body">
@@ -477,7 +478,7 @@ onUnmounted(() => {
               <div class="row">
                 <div class="col-xs-6 col-md-3">
                   <div class="thumbnail">
-                    <img :src="'/resume/images/page-4/school.jpg'" class="img-circle team-img" alt="" />
+                    <img loading="lazy" decoding="async" :src="asset('/resume/images/page-4/school.jpg')" class="img-circle team-img" alt="" />
                     <div class="caption">
                       <h3>东莞浩智网络科技有限公司</h3>
                       <p>信息科学与技术</p>
@@ -487,7 +488,7 @@ onUnmounted(() => {
                 </div>
                 <div class="col-xs-6 col-md-3">
                   <div class="thumbnail">
-                    <img :src="'/resume/images/page-4/lingyang.jpg'" class="img-circle team-img" alt="" />
+                    <img loading="lazy" decoding="async" :src="asset('/resume/images/page-4/lingyang.jpg')" class="img-circle team-img" alt="" />
                     <div class="caption">
                       <h3>凌阳爱普</h3>
                       <p>嵌入式开发</p>
@@ -497,7 +498,7 @@ onUnmounted(() => {
                 </div>
                 <div class="col-xs-6 col-md-3">
                   <div class="thumbnail">
-                    <img :src="'/resume/images/page-4/anjie.jpg'" class="img-circle team-img" alt="" />
+                    <img loading="lazy" decoding="async" :src="asset('/resume/images/page-4/anjie.jpg')" class="img-circle team-img" alt="" />
                     <div class="caption">
                       <h3>北京安杰信息科技</h3>
                       <p>前端工程师</p>
@@ -507,7 +508,7 @@ onUnmounted(() => {
                 </div>
                 <div class="col-xs-6 col-md-3">
                   <div class="thumbnail">
-                    <img :src="'/resume/images/page-4/dayang.jpg'" class="img-circle team-img" alt="" />
+                    <img loading="lazy" decoding="async" :src="asset('/resume/images/page-4/dayang.jpg')" class="img-circle team-img" alt="" />
                     <div class="caption">
                       <h3>北京中科大洋信息</h3>
                       <p>web前端工程师</p>
@@ -540,7 +541,7 @@ onUnmounted(() => {
                                 <small>购物车结算jq，订单的选择或删除、金额的计算。</small>
                                 <i class="fa fa-search"></i>
                               </div>
-                              <img :src="'/resume/img/01.jpg'" class="img-responsive" alt="商城类页面" />
+                              <img loading="lazy" decoding="async" :src="asset('/resume/img/01.jpg')" class="img-responsive" alt="商城类页面" />
                             </div>
                           </div>
                         </div>
@@ -559,7 +560,7 @@ onUnmounted(() => {
                                 </h4>
                                 <small>AJAX获取后台数据，用数组读取选项与题目。记录测试者的选项返给后台。</small>
                               </div>
-                              <img :src="'/resume/img/02.jpg'" class="img-responsive" alt="测试类页面" />
+                              <img loading="lazy" decoding="async" :src="asset('/resume/img/02.jpg')" class="img-responsive" alt="测试类页面" />
                             </div>
                           </div>
                         </div>
@@ -575,7 +576,7 @@ onUnmounted(() => {
                                 </h4>
                                 <small>直播页面响应式，css3 jq运用较多</small>
                               </div>
-                              <img :src="'/resume/img/03.jpg'" class="img-responsive" alt="直播类页面" />
+                              <img loading="lazy" decoding="async" :src="asset('/resume/img/03.jpg')" class="img-responsive" alt="直播类页面" />
                             </div>
                           </div>
                         </div>
@@ -594,7 +595,7 @@ onUnmounted(() => {
                                 </h4>
                                 <small>无缝轮播手写，花瓣动画。</small>
                               </div>
-                              <img :src="'/resume/img/04.jpg'" class="img-responsive" alt="列表类页面" />
+                              <img loading="lazy" decoding="async" :src="asset('/resume/img/04.jpg')" class="img-responsive" alt="列表类页面" />
                             </div>
                           </div>
                         </div>
@@ -612,7 +613,7 @@ onUnmounted(() => {
                                 </h4>
                                 <small>视频播放，富文本编辑器手写。</small>
                               </div>
-                              <img :src="'/resume/img/05.jpg'" class="img-responsive" alt="详情类页面" />
+                              <img loading="lazy" decoding="async" :src="asset('/resume/img/05.jpg')" class="img-responsive" alt="详情类页面" />
                             </div>
                           </div>
                         </div>
@@ -625,7 +626,7 @@ onUnmounted(() => {
                                 </h4>
                                 <small>多数据响应式网页，能兼容不同大小电脑分辨率</small>
                               </div>
-                              <img :src="'/resume/img/06.jpg'" class="img-responsive" alt="官网类首页" />
+                              <img loading="lazy" decoding="async" :src="asset('/resume/img/06.jpg')" class="img-responsive" alt="官网类首页" />
                             </div>
                           </div>
                         </div>
@@ -638,7 +639,7 @@ onUnmounted(() => {
                                 </h4>
                                 <small>列表页，兼容安卓、ios、平板</small>
                               </div>
-                              <img :src="'/resume/img/07.jpg'" class="img-responsive" alt="移动端页面" />
+                              <img loading="lazy" decoding="async" :src="asset('/resume/img/07.jpg')" class="img-responsive" alt="移动端页面" />
                             </div>
                           </div>
                         </div>
@@ -651,7 +652,7 @@ onUnmounted(() => {
                                 </h4>
                                 <small>自己平时的知识点积累~</small>
                               </div>
-                              <img :src="'/resume/img/08.jpg'" class="img-responsive" alt="我的技术博客" />
+                              <img loading="lazy" decoding="async" :src="asset('/resume/img/08.jpg')" class="img-responsive" alt="我的技术博客" />
                             </div>
                           </div>
                         </div>

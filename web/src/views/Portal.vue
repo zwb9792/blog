@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { asset } from '../asset.js';
 
 /* ---------- 导航 ---------- */
 const navItems = [
@@ -32,14 +33,14 @@ const tabs = [
 ];
 const activeTab = ref('all');
 const works = [
-  { title: '我的个人简历', desc: '前端工程师简历模板，fullpage个人简历模板', img: '/images/pic4.jpg', href: 'resume', cats: ['all'] },
-  { title: '杭州思漫奇文化', desc: '动画、响应式、PC端、移动端', img: '/images/pic5.jpg', href: 'myProject', cats: ['all'] },
-  { title: '途牛移动端', desc: '手机途牛页面', img: '/images/pic9.jpg', href: 'tuniu', cats: ['all', 'mobile'] },
-  { title: '豆瓣音乐', desc: '豆瓣音乐，调用其API接口传数据', img: '/images/pic6.jpg', href: 'music', cats: ['all', 'mobile'] },
-  { title: '五一E起游移动端', desc: '景区评分，上传图片、视频', img: '/images/pic10.jpg', href: 'mobile', cats: ['all', 'web', 'mobile', 'illustrations'] },
-  { title: '微信飞机大战', desc: '仿微信飞机大战', img: '/images/pic11.jpg', href: 'game_plane', cats: ['all', 'web', 'mobile', 'illustrations'] },
-  { title: '暂无', desc: '待上传', img: '/images/pic13.jpg', href: '', cats: ['all', 'web', 'illustrations'] },
-  { title: '暂无', desc: '待上传', img: '/images/pic14.jpg', href: '', cats: ['all'] }
+  { title: '我的个人简历', desc: '前端工程师简历模板，fullpage个人简历模板', img: asset('/images/pic4.jpg'), href: 'resume', cats: ['all'] },
+  { title: '杭州思漫奇文化', desc: '动画、响应式、PC端、移动端', img: asset('/images/pic5.jpg'), href: 'myProject', cats: ['all'] },
+  { title: '途牛移动端', desc: '手机途牛页面', img: asset('/images/pic9.jpg'), href: 'tuniu', cats: ['all', 'mobile'] },
+  { title: '豆瓣音乐', desc: '豆瓣音乐，调用其API接口传数据', img: asset('/images/pic6.jpg'), href: 'music', cats: ['all', 'mobile'] },
+  { title: '五一E起游移动端', desc: '景区评分，上传图片、视频', img: asset('/images/pic10.jpg'), href: 'mobile', cats: ['all', 'web', 'mobile', 'illustrations'] },
+  { title: '微信飞机大战', desc: '仿微信飞机大战', img: asset('/images/pic11.jpg'), href: 'game_plane', cats: ['all', 'web', 'mobile', 'illustrations'] },
+  { title: '暂无', desc: '待上传', img: asset('/images/pic13.jpg'), href: '', cats: ['all', 'web', 'illustrations'] },
+  { title: '暂无', desc: '待上传', img: asset('/images/pic14.jpg'), href: '', cats: ['all'] }
 ];
 const filteredWorks = computed(() => works.filter((w) => w.cats.includes(activeTab.value)));
 
@@ -65,10 +66,10 @@ function onScroll() {
 
 /* ---------- 门户样式注入（仅挂载期间生效） ---------- */
 const cssLinks = [
-  '/css/bootstrap.css',
-  '/css/style.css',
-  '/css/font-awesome.css',
-  '/css/owl.carousel.css'
+  asset('/css/bootstrap.css'),
+  asset('/css/style.css'),
+  asset('/css/font-awesome.css'),
+  asset('/css/owl.carousel.css')
 ];
 
 /* ---------- 鼠标粒子 canvas ---------- */
@@ -222,7 +223,7 @@ onUnmounted(() => {
                 <h1><RouterLink to="/"><span>P</span>REFACE</RouterLink></h1>
               </div>
               <div class="navigation-right">
-                <span class="menu" @click="menuOpen = !menuOpen"><img :src="'/images/menu.png'" alt="menu" /></span>
+                <span class="menu" @click="menuOpen = !menuOpen"><img :src="asset('/images/menu.png')" alt="menu" /></span>
                 <nav class="link-effect-3" id="link-effect-3">
                   <ul class="nav1 nav nav-wil" :style="menuOpen ? { display: 'block' } : undefined">
                     <li v-for="(n, i) in navItems" :key="n.hash" :class="{ active: i === 0 }">
@@ -281,7 +282,7 @@ onUnmounted(() => {
               </ul>
             </div>
             <div class="col-md-5 header-left">
-              <img :src="'/images/img1.jpg'" alt="Vincent" />
+              <img :src="asset('/images/img1.jpg')" alt="Vincent" />
             </div>
             <div class="clearfix"></div>
           </div>
@@ -556,7 +557,7 @@ onUnmounted(() => {
                     <br />
                     <small>{{ w.desc }}</small>
                   </div>
-                  <img :src="w.img" :alt="w.title" />
+                  <img :src="w.img" :alt="w.title" loading="lazy" decoding="async" />
                 </div>
                 <div class="clearfix"></div>
               </div>
@@ -577,7 +578,7 @@ onUnmounted(() => {
         <div class="news-grid w3l-agile">
           <div class="col-md-6 news-img">
             <a href="javascript:;" @click="modalOpen = true">
-              <img :src="'/images/b1.jpg'" alt="杭州思漫奇文化" class="img-responsive" />
+              <img loading="lazy" decoding="async" :src="asset('/images/b1.jpg')" alt="杭州思漫奇文化" class="img-responsive" />
             </a>
           </div>
           <div class="col-md-6 news-text">
@@ -615,7 +616,7 @@ onUnmounted(() => {
           </div>
           <div class="col-md-6 news-img two">
             <a href="javascript:;" @click="modalOpen = true">
-              <img :src="'/images/b2.jpg'" alt="豆瓣音乐" class="img-responsive" />
+              <img loading="lazy" decoding="async" :src="asset('/images/b2.jpg')" alt="豆瓣音乐" class="img-responsive" />
             </a>
           </div>
           <div class="clearfix"></div>
@@ -623,7 +624,7 @@ onUnmounted(() => {
         <div class="news-grid">
           <div class="col-md-6 news-img">
             <a href="javascript:;" @click="modalOpen = true">
-              <img :src="'/images/b3.jpg'" alt="途牛移动端" class="img-responsive" />
+              <img loading="lazy" decoding="async" :src="asset('/images/b3.jpg')" alt="途牛移动端" class="img-responsive" />
             </a>
           </div>
           <div class="col-md-6 news-text">
@@ -659,7 +660,7 @@ onUnmounted(() => {
             <div class="modal-body about">
               <div class="about">
                 <div class="about-inner">
-                  <img :src="'/images/b3.jpg'" alt="about" />
+                  <img loading="lazy" decoding="async" :src="asset('/images/b3.jpg')" alt="about" />
                   <h4 class="tittle">A Fews words about us</h4>
                   <p>
                     Lorem ipsum dolor sit amet Integer gravida,Lorem ipsum dolor sit amet Integer gravida velit,Ming
