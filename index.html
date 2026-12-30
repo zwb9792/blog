@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>会员中心 - My Blog</title>
+    <script type="module" crossorigin src="/blog/assets/index-D21VpgqR.js"></script>
+    <link rel="stylesheet" crossorigin href="/blog/assets/index-DxpRWT7_.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      /* GitHub Pages SPA 兜底：把 404.html 重写过来的 ?/path 还原成正常路由 */
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded);
+        }
+      })(window.location);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>跳转中…</title>
+<script>
+(function () {
+  var keep = 1; // 保留的第一段路径 = /blog
+  var l = window.location;
+  var seg = l.pathname.split('/');
+  if (seg[seg.length - 1].indexOf('.') !== -1) return; // 带扩展名的是静态资源，不重定向
+  l.replace(
+    l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+    seg.slice(0, 1 + keep).join('/') + '/?/' +
+    l.pathname.slice(1).split('/').slice(keep).join('/').replace(/&/g, '~and~') +
+    (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '')
+  );
+})();
+</script>
+</head>
+<body></body>
+</html>
